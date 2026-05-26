@@ -1,0 +1,329 @@
+:root{
+    --main-radius: 5px;
+    --main-padding: 5px;
+    --dark-blue: #1D1B59;
+    --sky-blue: #597BFF;
+    --blue: #4DA0E8;
+    --light-blue: #62E9FF;
+    --white: #F2F2F2;
+    --black: #080A0D;
+
+    --lorem: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+}
+
+*{
+    border-radius: var(--main-radius);
+    color: var(--black);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1{
+    color: var(--dark-blue);
+}
+
+#container{
+    display: grid;
+    grid-template-areas: 
+    "nav nav"
+    "profile about"
+    "education experience"
+    "projects projects"
+    "blogs blogs"
+    "socialmedia message"
+    ;
+
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 0.2fr 1fr 1fr 3fr 1fr 0.5fr;
+    row-gap: 0.5rem;
+    column-gap: 0.5rem;
+
+    height: 100vh;
+}
+
+/* remove all hyperlink underline */
+a{
+    text-decoration: none;
+}
+
+/* lorem ipsum filler */
+.lorem::after{
+content: var(--lorem);
+}
+
+nav{
+    grid-area: nav;
+    background: var(--white);
+    padding: var(--main-padding);
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav a{
+    display: block;
+    padding: 14px 16px;
+}
+
+.menu{
+    display: flex;
+    flex-basis: auto;
+}
+
+.menu-toggle {
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: none;
+}
+
+#profile{
+    grid-area: profile;
+    background: var(--light-blue);
+    padding: var(--main-padding);
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#about{
+    grid-area: about;
+    background: var(--light-blue);
+    padding: var(--main-padding);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#education{
+    grid-area: education;
+    background: var(--white);
+    padding: var(--main-padding);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* display school logo, name, and degree name in 3 columns inside the education section */
+.degree{
+    display: grid;
+    grid-template-areas:
+    "schoolimg1 school1 degreename1"
+    "schoolimg2 school2 degreename2"
+    ;
+
+    align-items: center;
+    grid-template-columns: 60px 250px 1fr;
+    row-gap: 20px;
+    margin-bottom: var(--main-padding);
+    padding-left: var(--main-padding);
+}
+
+
+
+#schoolimg1{
+    grid-area: schoolimg1;
+}
+
+#schoolimg2{
+    grid-area: schoolimg2;
+}
+
+#school1{
+    grid-area: school1;
+}
+
+#school2{
+    grid-area: school2;
+}
+
+#degreename1{
+    grid-area: degreename1;
+}
+
+#degreename2{
+    grid-area: degreename2;
+}
+
+#experience{
+    grid-area: experience;
+    background: var(--white);
+    padding: var(--main-padding);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* display company logo, name, and position title in 3 columns inside the experience section  */
+.job{
+    display: grid;
+    grid-template-areas:
+    "companyimg1 company1 position1"
+    "companyimg2 company2 position2"
+    ;
+    row-gap: 20px;
+    align-items: center;
+    grid-template-columns: 60px 250px 2fr;
+    margin-bottom: var(--main-padding);
+    padding-left: var(--main-padding);
+}
+
+#companyimg1{
+    grid-area: companyimg1;
+}
+
+#companyimg2{
+    grid-area: companyimg2;
+}
+
+#company1{
+    grid-area: company1;
+}
+
+#company2{
+    grid-area: company2;
+}
+
+#position1{
+    grid-area: position1;
+}
+
+#position2{
+    grid-area: position2;
+}
+
+.degree p, .job p {
+    margin: 0;
+}
+
+
+#projects{
+    grid-area: projects;
+    background: var(--light-blue);
+    padding: var(--main-padding);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#projects article{
+    display: flex;
+    align-items: center;
+    padding-left: var(--main-padding);
+    margin-bottom: var(--main-padding);
+}
+
+article img{
+    padding-right: var(--main-padding);
+}
+
+#blogs{
+    grid-area: blogs;
+    background: var(--white);
+    padding: var(--main-padding);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#blogs article{
+    display: flex;
+    align-items: center;
+    padding-left: var(--main-padding);
+    margin-bottom: var(--main-padding);
+}
+
+#socialmedia{
+    grid-area: socialmedia;
+    background: var(--blue);
+    padding: var(--main-padding);
+
+    display: flex;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#socialmedia h3{
+    margin: 0;
+    padding-right: var(--main-padding);
+}
+
+#socialmedia img{
+    gap: var(--main-padding);
+}
+
+#messageme{
+    grid-area: message;
+    background: var(--blue);
+    padding: var(--main-padding);
+
+    display: grid;
+    grid-template-areas: 
+    "name email"
+    "message message"
+    ;
+    align-items: center;
+    grid-template-columns: 0.25fr 0.75fr;
+    grid-template-rows: 1fr 1fr;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#name{
+    grid-area: name;
+    margin-bottom: var(--main-padding);
+    border: none;
+}
+
+#email{
+    grid-area: email;
+    margin-left: var(--main-padding);
+    margin-bottom: var(--main-padding);
+    border: none;
+}
+
+#message{
+    grid-area: message;
+    margin-bottom: var(--main-padding);
+    border: none;
+}
+
+@media (max-width: 500px) {
+    #container{
+        display: grid;
+        grid-template-areas: 
+        "nav"
+        "profile"
+        "about"
+        "education"
+        "experience"
+        "projects"
+        "blogs"
+        "socialmedia"
+        "message"
+        ;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: 0.2fr 1fr 1fr 1fr 1fr 3fr 1fr 0.2fr 0.5fr;
+        row-gap: 0.5rem;
+        column-gap: 0.5rem;
+    }
+
+    .menu{
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .menu.show{
+        display: flex;
+    }
+
+    .menu-toggle{
+        display: block;
+    }
+
+    #about{
+        background-color: var(--white);
+    }
+
+    #education{
+        background-color: var(--light-blue);
+    }
+
+    #experience{
+        background-color: var(--white);
+    }
+
+    article{
+        flex-direction: column;
+    }
+}
